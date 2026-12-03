@@ -17,6 +17,18 @@
     .paper-video-play svg { position: absolute; top: 50%; left: 50%; width: 68px; max-width: 18%; height: auto; transform: translate(-50%, -50%); opacity: 0.85; }
     .paper-video-play:hover svg, .paper-video-play:focus svg { opacity: 1; }
 
+    /* Phones: stack instead of squeezing columns (photo above the intro; each paper as GIF, details, then video) */
+    @media (max-width: 700px) {
+      .intro, .intro tbody, .intro td, .papers, .papers tbody, .papers tr, .papers td { display: block; width: auto !important; max-width: none !important; }
+      .intro tr { display: flex; flex-direction: column-reverse; }
+      .intro td { padding: 0 20px !important; text-align: left !important; }
+      .intro td:last-child { padding-top: 20px !important; text-align: center !important; }
+      .intro img[alt="profile photo"] { width: 60% !important; max-width: 260px !important; }
+      .papers td { padding: 0 20px !important; }
+      .papers td:first-child { padding-top: 28px !important; padding-bottom: 8px !important; }
+      .papers td[colspan] { padding: 12px 20px 0 20px !important; }
+    }
+
     /* Industry: 4 equal logos */
     .logo-cell { width: 25%; padding: 10px; text-align: center; vertical-align: middle; }
     .logo-tile { width: 100%; max-width: 150px; height: auto; aspect-ratio: 1 / 1; object-fit: cover; display: inline-block; }
@@ -39,7 +51,7 @@
   <table style="width:100%;max-width:1000px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
     <tr style="padding:0px">
       <td style="padding:0px">
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+        <table class="intro" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
           <tr style="padding:0px">
             <td style="padding:2.5% 20px;width:63%;vertical-align:middle">
               <p style="text-align:center">
@@ -121,7 +133,7 @@
         </tr>
         </tbody></table>
 
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+        <table class="papers" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
 
         <tr>
           <td style="padding:20px;width:25%;vertical-align:middle">
