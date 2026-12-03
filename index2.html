@@ -10,7 +10,8 @@
   <link rel="icon" type="image/png" href="images/matthew_lisondra_icon.png">
   <style>
     /* Selected News: slideshow (one slide at a time); clicking a slide opens its project page */
-    .news-carousel { max-width: 720px; margin: 12px auto 0 auto; }
+    /* Left edge on the section headings, right edge in line with the profile photo's right edge */
+    .news-carousel { width: calc(87.9% + 15px); margin: 12px 0 0 0; }
     .news-viewport { position: relative; overflow: hidden; }
     .news-track { display: flex; transition: transform 0.6s ease-in-out; }
     .news-slide { flex: 0 0 100%; min-width: 0; display: block; position: relative; aspect-ratio: 16 / 9; background: #000; }
@@ -36,23 +37,21 @@
       .news-track { transition: none; }
     }
 
-    /* Teaching: 3 columns */
-    .three-col { columns: 3; column-gap: 40px; }
-    .three-col li { break-inside: avoid; }
-    @media (max-width: 640px) {
-      .three-col { columns: 1; }
-    }
-
     /* Industry: 4 equal logos */
     .logo-cell { width: 25%; padding: 10px; text-align: center; vertical-align: middle; }
     .logo-tile { width: 100%; max-width: 150px; height: auto; aspect-ratio: 1 / 1; object-fit: cover; display: inline-block; }
 
     /* Hiring: small window to choose who to email */
-    #hiring-dialog { border: 1px solid #ccc; padding: 0; max-width: 320px; }
+    #hiring-dialog { border: 1px solid #ccc; padding: 0; max-width: 360px; }
     #hiring-dialog::backdrop { background: rgba(0, 0, 0, 0.3); }
     #hiring-dialog .hiring-inner { padding: 16px 24px; }
-    #hiring-dialog p { margin: 0 0 10px 0; }
+    #hiring-dialog p { margin: 0 0 6px 0; }
+    #hiring-dialog #hiring-title { margin-bottom: 14px; outline: none; }
+    #hiring-dialog .hiring-opts { margin-bottom: 16px; }
     #hiring-dialog button { font-family: 'Lato', Verdana, Helvetica, sans-serif; font-size: 14px; }
+    #hiring-dialog .copy-btn { border: 0; background: none; padding: 0; color: #1772d0; cursor: pointer; }
+    #hiring-dialog .copy-btn:hover, #hiring-dialog .copy-btn:focus { color: #f09228; }
+    #hiring-dialog .copied { color: green; margin-left: 4px; }
   </style>
 </head>
 
@@ -230,21 +229,7 @@
             <br>
             <p></p>
             <p>
-              Introduced ViSiR-Parkour for generalizable legged robot parkour in the wild
-              <br>
-              Trained a privileged teacher policy on diverse primitive and combination terrains
-              <br>
-              Proposed a progress-aware terrain reallocation (PATR) curriculum driven by success rates
-              <br>
-              Trained a visual student policy via teacher supervision and task reward optimization
-              <br>
-              First to apply learning-based stereo matching to legged robot parkour
-              <br>
-              Turned onboard stereo into clean metric depth consistent with simulated training inputs
-              <br>
-              Enabled direct policy transfer without depth-noise augmentation or real-world fine-tuning
-              <br>
-              Generalized to unseen terrains, improving as the number of training terrain types grows
+              Introduced ViSiR-Parkour for generalizable legged robot parkour in the wild. Trained a privileged teacher policy on diverse primitive and combination terrains. Proposed a progress-aware terrain reallocation (PATR) curriculum driven by success rates. Trained a visual student policy via teacher supervision and task reward optimization. First to apply learning-based stereo matching to legged robot parkour, turning onboard stereo into clean metric depth consistent with simulated training inputs. Enabled direct policy transfer without depth-noise augmentation or real-world fine-tuning. Generalized to unseen terrains, improving as the number of training terrain types grows.
             </p>
           </td>
         </tr>
@@ -278,19 +263,7 @@
             <br>
             <p></p>
             <p>
-              Developed ExpressMM, a framework for expressive mobile manipulation behaviors in HRI
-              <br>
-              Integrated a high-level VLM-based planner for perception and conversational reasoning
-              <br>
-              Combined with a low-level vision-language-action (VLA) policy for expressive behaviors
-              <br>
-              Supported interruptible interactions so users can update or redirect the robot mid-task
-              <br>
-              Demonstrated on a mobile manipulator assisting a human in a collaborative assembly task
-              <br>
-              Conducted an audience-based evaluation of live HRI demonstrations
-              <br>
-              Observers found the robot's intent clear, and its behavior useful, predictable and safe
+              Developed ExpressMM, a framework for expressive mobile manipulation behaviors in HRI. Integrated a high-level VLM-based planner for perception and conversational reasoning with a low-level vision-language-action (VLA) policy to generate expressive behaviors. Supported interruptible interactions so users can update or redirect the robot mid-task. Demonstrated on a mobile manipulator assisting a human in a collaborative assembly task, with an audience-based evaluation of live HRI demonstrations. Observers found the robot's intent clear, and its behavior useful, predictable and safe.
             </p>
           </td>
         </tr>
@@ -328,33 +301,7 @@
             <br>
             <p></p>
             <p>
-              Introduced SplatSearch, a novel architecture for
-              <br>
-              Instance Image Goal Navigation (IIN) in unknown environments  
-              <br>
-              Leveraged sparse-view 3D Gaussian Splatting (3DGS) to reconstruct environments
-              <br>
-              and render multiple novel viewpoints  
-              <br>
-              Developed a View-Consistent Image Completion Network (VCICN),
-              <br>
-              a multi-view diffusion model for inpainting missing regions in rendered views  
-              <br>
-              Enabled viewpoint-invariant goal recognition by combining
-              <br>
-              geometry-based rendering with diffusion-based inpainting  
-              <br>
-              Proposed a frontier exploration strategy that fuses semantic context
-              <br>
-              from goal images with visual context from synthesized views  
-              <br>
-              Allowed robots to prioritize frontiers that are both semantically
-              <br>
-              and visually relevant to the search target  
-              <br>
-              Outperformed state-of-the-art IIN methods in Success Rate and Success Path Length
-              <br>
-              in photorealistic and real-world environments  
+              Introduced SplatSearch, a novel architecture for instance image goal navigation (IIN) in unknown environments. Leveraged sparse-view 3D Gaussian Splatting (3DGS) to reconstruct environments and render multiple novel viewpoints. Developed a View-Consistent Image Completion Network (VCICN), a multi-view diffusion model for inpainting missing regions in rendered views. Enabled viewpoint-invariant goal recognition by combining geometry-based rendering with diffusion-based inpainting. Proposed a frontier exploration strategy that fuses semantic context from goal images with visual context from synthesized views. Allowed robots to prioritize frontiers that are both semantically and visually relevant to the search target. Outperformed state-of-the-art IIN methods in success rate and success path length in photorealistic and real-world environments.
             </p>
           </td>
         </tr>
@@ -386,21 +333,7 @@
             <br>
             <p></p>
             <p>
-              Developed the first multimodal deep learning system for multi-activity ADL recognition in SARs  
-              <br>
-              Introduced ADL and motion embedding spaces to detect known, unseen, and atypical ADLs  
-              <br>
-              Proposed a user state estimation method using similarity functions for real-time ADL inference  
-              <br>
-              Enabled proactive HRI by allowing SARs to autonomously initiate context-aware assistive behaviors  
-              <br>
-              Overcame false positives and limited generalization in prior ADL recognition systems  
-              <br>
-              Achieved higher classification accuracy than state-of-the-art human activity recognition models  
-              <br>
-              Validated in cluttered home-like environments using the socially assistive robot Leia  
-              <br>
-              Adapted to diverse users by recognizing variable and non-standard ADL execution styles
+              Developed the first multimodal deep learning system for multi-activity ADL recognition in SARs. Introduced ADL and motion embedding spaces to detect known, unseen, and atypical ADLs. Proposed a user state estimation method using similarity functions for real-time ADL inference. Enabled proactive HRI by allowing SARs to autonomously initiate context-aware assistive behaviors. Overcame false positives and limited generalization in prior ADL recognition systems. Achieved higher classification accuracy than state-of-the-art human activity recognition models. Validated in cluttered home-like environments using the socially assistive robot Leia. Adapted to diverse users by recognizing variable and non-standard ADL execution styles.
             </p>
           </td>
         </tr>
@@ -432,19 +365,7 @@
             <br>
             <p></p>
             <p>
-              Presents a novel technique capable of generating geometric maps from WiFi signals
-              <br>
-              A novel algorithm that is capable of generating geometric maps
-              <br>
-              using WiFi signals received from multiple routers
-              <br>
-              Benchmarking the WiFi-generated maps with Lidar-generated maps by comparing the area,
-              <br>
-              number of data points, RSSI prediction True/False setting,
-              <br>
-              RSSI accuracy percentage, IOU and MSE scores
-              <br>
-              Evaluation on real-world collected from indoor spaces
+              Presents a novel technique capable of generating geometric maps from WiFi signals. A novel algorithm that is capable of generating geometric maps using WiFi signals received from multiple routers. Benchmarking the WiFi-generated maps with Lidar-generated maps by comparing the area, number of data points, RSSI prediction true/false setting, RSSI accuracy percentage, IOU and MSE scores. Evaluation on real-world data collected from indoor spaces.
             </p>
           </td>
         </tr>
@@ -475,31 +396,7 @@
             <br>
             <p></p>
             <p>
-              Presents the first systematic review of foundation models integrated into mobile service robotics
-              <br>
-              Identifies and categorizes the core challenges in embodied AI: multimodal sensor fusion,
-              <br>
-              real-time decision-making, task generalization, and effective human-robot interaction
-              <br>
-              Analyzes how foundation models (LLMs, VLMs, MLLMs, VLAs) enable real-time sensor fusion,
-              <br>
-              language-conditioned control, and adaptive task execution
-              <br>
-              Examines real-world deployments across domestic assistance,
-              <br>
-              healthcare, and service automation domains
-              <br>
-              Demonstrates the transformative role of foundation models in enabling
-              <br>
-              scalable, adaptable, and semantically-grounded robot behavior
-              <br>
-              Proposes future research directions emphasizing predictive scaling laws,
-              <br>
-              autonomous long-term adaptation, and cross-embodiment generalization
-              <br>
-              Highlights the need for robust and efficient deployment
-              <br>
-              of foundation models in human-centric robotic systems
+              Presents the first systematic review of foundation models integrated into mobile service robotics. Identifies and categorizes the core challenges in embodied AI: multimodal sensor fusion, real-time decision-making, task generalization, and effective human-robot interaction. Analyzes how foundation models (LLMs, VLMs, MLLMs, VLAs) enable real-time sensor fusion, language-conditioned control, and adaptive task execution. Examines real-world deployments across domestic assistance, healthcare, and service automation domains. Demonstrates the transformative role of foundation models in enabling scalable, adaptable, and semantically-grounded robot behavior. Proposes future research directions emphasizing predictive scaling laws, autonomous long-term adaptation, and cross-embodiment generalization. Highlights the need for robust and efficient deployment of foundation models in human-centric robotic systems.
             </p>
           </td>
         </tr>
@@ -536,19 +433,7 @@
             <br>
             <p></p>
             <p>
-              Developed a high-frequency ultrasound-based method for microplastic detection and sizing  
-              <br>
-              Designed a peak extraction technique to isolate strong backscatter signals for analysis  
-              <br>
-              Achieved 99.63% material classification accuracy using a custom 1D-CNN (PE, PMMA, steel, glass)  
-              <br>
-              Performed size estimation with a material-specific MLP achieving 99.97% accuracy  
-              <br>
-              Combined classification and sizing into an integrated machine learning pipeline  
-              <br>
-              Provides a fast, low-cost, and automated alternative to traditional spectroscopic methods  
-              <br>
-              Validated on a custom acoustic dataset, enabling potential for real-time in-situ monitoring
+              Developed a high-frequency ultrasound-based method for microplastic detection and sizing. Designed a peak extraction technique to isolate strong backscatter signals for analysis. Achieved 99.63% material classification accuracy using a custom 1D-CNN (PE, PMMA, steel, glass). Performed size estimation with a material-specific MLP achieving 99.97% accuracy. Combined classification and sizing into an integrated machine learning pipeline. Provides a fast, low-cost, and automated alternative to traditional spectroscopic methods. Validated on a custom acoustic dataset, enabling potential for real-time in-situ monitoring.
             </p>
           </td>
         </tr>
@@ -583,19 +468,7 @@
             <br>
             <p></p>
             <p>
-              Designed the first tightly-coupled 6-DoF Visual-Inertial Odometry for FPSPs (TCB-VIO)
-              <br>
-              Operates at 250 FPS with on-sensor binary edge input and 400 Hz IMU integration via MSCKF
-              <br>
-              Introduced binary-enhanced KLT tracker for robust and smooth feature tracking on SCAMP-5
-              <br>
-              Reduces latency and power via direct on-sensor SIMD processing with limited pixel memory
-              <br>
-              Outperforms VINS-Mono, ORB-SLAM3, and ROVIO under aggressive motion and fast dynamics
-              <br>
-              Achieves long, stable feature tracks in real-world tests with motion-capture ground truth
-              <br>
-              Extends OpenVINS tightly-coupled architecture for binary descriptors and high-speed tracking
+              Designed the first tightly-coupled 6-DoF visual-inertial odometry for FPSPs (TCB-VIO). Operates at 250 FPS with on-sensor binary edge input and 400 Hz IMU integration via MSCKF. Introduced a binary-enhanced KLT tracker for robust and smooth feature tracking on SCAMP-5. Reduces latency and power via direct on-sensor SIMD processing with limited pixel memory. Outperforms VINS-Mono, ORB-SLAM3, and ROVIO under aggressive motion and fast dynamics. Achieves long, stable feature tracks in real-world tests with motion-capture ground truth. Extends the OpenVINS tightly-coupled architecture for binary descriptors and high-speed tracking.
             </p>
           </td>
         </tr>
@@ -633,17 +506,7 @@
             <br>
             <p></p>
             <p>
-              Designed the first 6-DOF Visual Inertial Odometry on FPSPs (BIT-VIO)
-              <br>
-              Efficient VIO operating and correcting by loosely-coupled sensor-fusion iEKF at 300 FPS 
-              <br>
-              using predictions from IMU measurements obtained at 400 Hz
-              <br>
-              Uncertainty propagation for BIT-VO's pose as it is based on binary-edge-based descriptor extraction
-              <br>
-              Extensive real-world comparison against BIT-VO,
-              <br>
-              with ground-truth obtained using a motion capture system
+              Designed the first 6-DoF visual inertial odometry on FPSPs (BIT-VIO). Efficient VIO operating and correcting by loosely-coupled sensor-fusion iEKF at 300 FPS using predictions from IMU measurements obtained at 400 Hz. Uncertainty propagation for BIT-VO's pose as it is based on binary-edge-based descriptor extraction. Extensive real-world comparison against BIT-VO, with ground-truth obtained using a motion capture system.
             </p>
           </td>
         </tr>
@@ -673,19 +536,7 @@
             <br>
             <p></p>
             <p>
-              Studied the usability and advantages of FPSPs to leverage a more accurate state estimation framework
-              <br>
-              Designed an algorithm for VIO using Focal-Plane Binary Features 
-              <br>
-              Implemented the FPSP vision- IMU-fused estimation algorithm on a mobile device
-              <br>
-              for offline and online real-world testing
-              <br>
-              Evaluate the performance, benchmarking against FPSP vision-alone and ground-truth data
-              <br>
-              Extensive study on the algorithmic execution timing/frame, accuracy, memory usage
-              <br>
-              and power consumption of the visual front-end processing performance on the FPSP
+              Studied the usability and advantages of FPSPs to leverage a more accurate state estimation framework. Designed an algorithm for VIO using focal-plane binary features. Implemented the FPSP vision-IMU-fused estimation algorithm on a mobile device for offline and online real-world testing. Evaluated the performance, benchmarking against FPSP vision-alone and ground-truth data. Extensive study on the algorithmic execution timing/frame, accuracy, memory usage and power consumption of the visual front-end processing performance on the FPSP.
             </p>
           </td>
         </tr>
@@ -727,15 +578,15 @@
             <td style="padding:20px;width:100%;vertical-align:middle">
               <heading>Research/Thesis Mentoring</heading>
               <ul>
-                  <li><a href="https://www.linkedin.com/in/despina-tzanetakis/">Despina Tzanetakis</a>, University of Toronto, Engineering Science 4th Year Thesis</li>
-                  <li><a href="https://www.linkedin.com/in/raiyannjacob/">Raiyann Jacob</a>, University of Toronto, Engineering Science 4th Year Thesis</li>
+                  <li><a href="https://www.linkedin.com/in/despina-tzanetakis/">Despina Tzanetakis</a>, University of Toronto, Engineering Science 4th Year Thesis <b>(Present)</b></li>
+                  <li><a href="https://www.linkedin.com/in/raiyannjacob/">Raiyann Jacob</a>, University of Toronto, Engineering Science 4th Year Thesis <b>(Present)</b></li>
                   <li><a href="https://www.erictaoxie.com/">Eric Tao Xie</a>, University of Toronto/Syncere AI <b>(Now at NVIDIA)</b></li>
-                  <li><a href="https://www.linkedin.com/in/zidong-han-252889229/">Zidong Han</a>, University of Toronto, Master of Engineering (MEng) Thesis</li>
-                  <li><a href="https://www.linkedin.com/in/kevin-hsu-38665826b/">Kevin Hsu</a>, University of Toronto, MASc</li>
+                  <li><a href="https://www.linkedin.com/in/zidong-han-252889229/">Zidong Han</a>, University of Toronto, Master of Engineering (MEng) Thesis <b>(Present)</b></li>
+                  <li><a href="https://www.linkedin.com/in/kevin-hsu-38665826b/">Kevin Hsu</a>, University of Toronto, MASc <b>(Now at United Integrated Services (USA) Corp.)</b></li>
                   <li><a href="https://www.linkedin.com/in/sourabh-satheesh-prasad/">Sourabh Prasad</a>, University of Toronto, Master of Engineering (MEng)</li>
                   <li><a href="https://www.linkedin.com/in/archita7/">Archita Srivastava</a>, Simon Fraser University, Computer Science</li>
-                  <li><a href="https://www.linkedin.com/in/mashrufa-orchi/">Mashrufa Orchi</a>, Toronto Metropolitan University, Computer Science</li>
-                  <li><a href="https://www.linkedin.com/in/jacknguyen-mec/">Jack Nguyen</a>, Toronto Metropolitan University, Mechanical Engineering</li>
+                  <li><a href="https://www.linkedin.com/in/mashrufa-orchi/">Mashrufa Orchi</a>, Toronto Metropolitan University, Computer Science <b>(Now at TMU AIMLA)</b></li>
+                  <li><a href="https://www.linkedin.com/in/jacknguyen-mec/">Jack Nguyen</a>, Toronto Metropolitan University, Mechanical Engineering <b>(Now at Ontario Power Generation)</b></li>
                   <li><a href="https://kimjunseo.com/">Junseo Kim</a>, KTH Royal Institute of Technology, Stockholm</li>
               </ul>
             </td>
@@ -749,7 +600,7 @@
               <p>
                 I am affiliated with several teaching institutions, teaching Physics (Advanced) and Computer Science. Select students I have taught:
               </p>
-              <ul class="three-col">
+              <ul>
                   <li>H. Li</li>
                   <li>L. Liang</li>
                   <li>N. Feng</li>
@@ -846,9 +697,21 @@
 
   <dialog id="hiring-dialog" aria-labelledby="hiring-title">
     <div class="hiring-inner">
-      <p id="hiring-title">Who would you like to email?</p>
-      <p><a href="mailto:hello@gausyn.com">gausyn (hello@gausyn.com)</a></p>
-      <p><a href="mailto:james@doe.care">Doe (james@doe.care)</a></p>
+      <p id="hiring-title" tabindex="-1" autofocus>Who would you like to email?</p>
+      <p><b>gausyn</b>: hello@gausyn.com</p>
+      <p class="hiring-opts">
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@gausyn.com" target="_blank" rel="noopener">Gmail</a> /
+        <a href="https://outlook.live.com/mail/0/deeplink/compose?to=hello@gausyn.com" target="_blank" rel="noopener">Outlook</a> /
+        <a href="mailto:hello@gausyn.com">Email app</a> /
+        <button type="button" class="copy-btn" data-email="hello@gausyn.com">Copy address</button>
+      </p>
+      <p><b>Doe</b>: james@doe.care</p>
+      <p class="hiring-opts">
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=james@doe.care" target="_blank" rel="noopener">Gmail</a> /
+        <a href="https://outlook.live.com/mail/0/deeplink/compose?to=james@doe.care" target="_blank" rel="noopener">Outlook</a> /
+        <a href="mailto:james@doe.care">Email app</a> /
+        <button type="button" class="copy-btn" data-email="james@doe.care">Copy address</button>
+      </p>
       <form method="dialog"><button type="submit">Close</button></form>
     </div>
   </dialog>
@@ -928,19 +791,60 @@
         show(0);
       }
 
-      // Hiring link: small window to choose who to email.
+      // Hiring link: small window to choose who to email, and how (Gmail, Outlook, email app or copy).
       var hiringLink = document.getElementById('hiring-link');
       var dialog = document.getElementById('hiring-dialog');
       if (hiringLink && dialog && typeof dialog.showModal === 'function') {
+        var title = document.getElementById('hiring-title');
         hiringLink.addEventListener('click', function (e) {
           e.preventDefault();
           dialog.showModal();
+          title.focus(); // keep focus off the first link so it is not drawn highlighted
         });
         dialog.addEventListener('click', function (e) {
           if (e.target === dialog) dialog.close(); // click outside the box
         });
         Array.prototype.forEach.call(dialog.querySelectorAll('a'), function (a) {
           a.addEventListener('click', function () { dialog.close(); });
+        });
+
+        var legacyCopy = function (text) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          dialog.appendChild(ta); // inside the dialog, since the rest of the page is inert while it is open
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+          dialog.removeChild(ta);
+          return ok;
+        };
+        var copyText = function (text) {
+          if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text).catch(function () {
+              if (!legacyCopy(text)) throw new Error('copy failed');
+            });
+          }
+          return legacyCopy(text) ? Promise.resolve() : Promise.reject(new Error('copy failed'));
+        };
+        Array.prototype.forEach.call(dialog.querySelectorAll('.copy-btn'), function (btn) {
+          btn.addEventListener('click', function () {
+            var email = btn.getAttribute('data-email');
+            var old = btn.parentNode.querySelector('.copied');
+            if (old) old.parentNode.removeChild(old);
+            var note = document.createElement('span');
+            note.className = 'copied';
+            copyText(email).then(function () {
+              note.textContent = 'Copied';
+              btn.parentNode.appendChild(note);
+              setTimeout(function () { if (note.parentNode) note.parentNode.removeChild(note); }, 2000);
+            }, function () {
+              note.textContent = 'Could not copy'; // the address is shown above to copy by hand
+              btn.parentNode.appendChild(note);
+            });
+          });
         });
       }
     })();
