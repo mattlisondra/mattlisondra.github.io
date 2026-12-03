@@ -9,70 +9,54 @@
   <link rel="stylesheet" type="text/css" href="stylesheet.css">
   <link rel="icon" type="image/png" href="images/matthew_lisondra_icon.png">
   <style>
-    html { scroll-behavior: smooth; }
+    /* Selected News: slideshow (one slide at a time); clicking a slide opens its project page */
+    .news-carousel { max-width: 720px; margin: 12px auto 0 auto; }
+    .news-viewport { position: relative; overflow: hidden; }
+    .news-track { display: flex; transition: transform 0.6s ease-in-out; }
+    .news-slide { flex: 0 0 100%; min-width: 0; display: block; position: relative; aspect-ratio: 16 / 9; background: #000; }
+    .news-slide video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+    .news-arrow {
+      position: absolute; top: 0; bottom: 0; width: 10%; margin: 0; padding: 0;
+      border: 0; background: transparent; cursor: pointer;
+      color: #fff; font-family: 'Lato', Verdana, Helvetica, sans-serif; font-size: 48px; line-height: 1;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+    .news-prev { left: 0; }
+    .news-next { right: 0; }
+    .news-captions { display: grid; margin-top: 10px; }
+    .news-caption { grid-area: 1 / 1; visibility: hidden; text-align: center; margin: 0; line-height: 1.5; }
+    .news-caption.is-active { visibility: visible; }
+    .news-dots { text-align: center; margin-top: 6px; }
+    .news-dot {
+      display: inline-block; width: 24px; height: 3px; margin: 0 4px; padding: 0;
+      border: 0; background: #ccc; cursor: pointer; vertical-align: middle;
+    }
+    .news-dot.is-active { background: #1772d0; }
+    @media (prefers-reduced-motion: reduce) {
+      .news-track { transition: none; }
+    }
 
-    /* Selected News: 3x1 panel of video previews */
-    .news-grid { display: flex; gap: 16px; }
-    .news-card { flex: 1 1 0; min-width: 0; }
-    .news-media {
-      position: relative; width: 100%; aspect-ratio: 16 / 9;
-      background: #111; border-radius: 8px; overflow: hidden;
-    }
-    .news-media video,
-    .news-media iframe {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      border: 0; display: block; object-fit: cover;
-    }
-    .news-play {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .news-play-icon {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: rgba(0, 0, 0, 0.55); position: relative;
-      transition: background 0.2s ease-in-out, transform 0.2s ease-in-out;
-    }
-    .news-play-icon::after {
-      content: ""; position: absolute; top: 50%; left: 54%;
-      transform: translate(-50%, -50%);
-      border-style: solid; border-width: 9px 0 9px 15px;
-      border-color: transparent transparent transparent #fff;
-    }
-    .news-play:hover .news-play-icon,
-    .news-play:focus-visible .news-play-icon { background: #f09228; transform: scale(1.08); }
-    .news-caption { margin: 8px 0 0 0; line-height: 1.4; }
-    .news-venue { color: #666; font-size: 13px; }
+    /* Teaching: 3 columns */
+    .three-col { columns: 3; column-gap: 40px; }
+    .three-col li { break-inside: avoid; }
     @media (max-width: 640px) {
-      .news-grid { flex-direction: column; }
+      .three-col { columns: 1; }
     }
 
-    /* Industry: 4 equal logo tiles */
+    /* Industry: 4 equal logos */
     .logo-cell { width: 25%; padding: 10px; text-align: center; vertical-align: middle; }
-    .logo-tile {
-      width: 100%; max-width: 150px; height: auto; aspect-ratio: 1 / 1; object-fit: cover;
-      border: 1px solid #e3e3e3; border-radius: 12px; display: inline-block;
-      transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-    }
-    a:hover .logo-tile,
-    a:focus .logo-tile { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+    .logo-tile { width: 100%; max-width: 150px; height: auto; aspect-ratio: 1 / 1; object-fit: cover; display: inline-block; }
 
-    /* Back to top */
-    #back-to-top {
-      position: fixed; right: 20px; bottom: 20px; z-index: 10;
-      padding: 8px 14px; border-radius: 20px;
-      background: #1772d0; color: #fff; font-size: 13px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-      opacity: 0; pointer-events: none; transition: opacity 0.2s ease-in-out;
-    }
-    #back-to-top.show { opacity: 1; pointer-events: auto; }
-    #back-to-top:hover,
-    #back-to-top:focus { background: #f09228; color: #fff; }
+    /* Hiring: small window to choose who to email */
+    #hiring-dialog { border: 1px solid #ccc; padding: 0; max-width: 320px; }
+    #hiring-dialog::backdrop { background: rgba(0, 0, 0, 0.3); }
+    #hiring-dialog .hiring-inner { padding: 16px 24px; }
+    #hiring-dialog p { margin: 0 0 10px 0; }
+    #hiring-dialog button { font-family: 'Lato', Verdana, Helvetica, sans-serif; font-size: 14px; }
   </style>
 </head>
 
 <body>
-  <a id="top"></a>
   <table style="width:100%;max-width:1000px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
     <tr style="padding:0px">
       <td style="padding:0px">
@@ -155,50 +139,50 @@
             <td style="padding:20px;width:100%;vertical-align:middle">
               <heading>Selected News</heading>
               <p></p>
-              <div class="news-grid">
-
-                <div class="news-card">
-                  <div class="news-media" data-yt="JxVOMCtr80c" data-title="ViSiR-Parkour video">
-                    <video autoplay muted loop playsinline preload="auto" poster="images/news_visir_poster.jpg" aria-hidden="true">
-                      <source src="images/news_visir_preview.mp4" type="video/mp4">
-                    </video>
-                    <button type="button" class="news-play" aria-label="Play full video: ViSiR-Parkour"><span class="news-play-icon"></span></button>
+              <div class="news-carousel" id="news-carousel" aria-roledescription="carousel" aria-label="Selected news">
+                <div class="news-viewport">
+                  <div class="news-track">
+                    <a class="news-slide" href="https://visir-parkour.github.io/" aria-label="ViSiR-Parkour project page">
+                      <video muted playsinline preload="auto" poster="images/news_visir_poster.jpg" aria-hidden="true">
+                        <source src="images/news_visir_preview.mp4" type="video/mp4">
+                      </video>
+                    </a>
+                    <a class="news-slide" href="https://splat-search.github.io/" aria-label="SplatSearch project page">
+                      <video muted playsinline preload="metadata" poster="images/news_splatsearch_poster.jpg" aria-hidden="true">
+                        <source src="images/news_splatsearch_preview.mp4" type="video/mp4">
+                      </video>
+                    </a>
+                    <a class="news-slide" href="https://sites.google.com/view/tcb-vio/home" aria-label="TCB-VIO project page">
+                      <video muted playsinline preload="metadata" poster="images/news_tcbvio_poster.jpg" aria-hidden="true">
+                        <source src="images/news_tcbvio_preview.mp4" type="video/mp4">
+                      </video>
+                    </a>
                   </div>
-                  <p class="news-caption">
+                  <button type="button" class="news-arrow news-prev" aria-label="Previous slide">&#8249;</button>
+                  <button type="button" class="news-arrow news-next" aria-label="Next slide">&#8250;</button>
+                </div>
+                <div class="news-captions">
+                  <p class="news-caption is-active">
                     <a href="https://visir-parkour.github.io/"><b>ViSiR-Parkour</b></a>: Visual sim-to-real legged robot parkour in the wild
                     <br>
-                    <span class="news-venue">IEEE T-RO (In Review) &middot; <a href="https://www.youtube.com/watch?v=JxVOMCtr80c&feature=youtu.be">YouTube</a></span>
+                    <span style="color:red; font-weight:bold;">IEEE T-RO (In Review)</span>
                   </p>
-                </div>
-
-                <div class="news-card">
-                  <div class="news-media" data-yt="vgkZqu9gLpA" data-title="SplatSearch video">
-                    <video autoplay muted loop playsinline preload="auto" poster="images/news_splatsearch_poster.jpg" aria-hidden="true">
-                      <source src="images/news_splatsearch_preview.mp4" type="video/mp4">
-                    </video>
-                    <button type="button" class="news-play" aria-label="Play full video: SplatSearch"><span class="news-play-icon"></span></button>
-                  </div>
                   <p class="news-caption">
                     <a href="https://splat-search.github.io/"><b>SplatSearch</b></a>: Instance image goal navigation with 3D Gaussian Splatting and diffusion models
                     <br>
-                    <span class="news-venue">IEEE RA-L (In Review) &middot; <a href="https://www.youtube.com/watch?si=N8n-OwlhugrxnyZC&v=vgkZqu9gLpA&feature=youtu.be">YouTube</a></span>
+                    <span style="color:red; font-weight:bold;">IEEE RA-L (In Review)</span>
                   </p>
-                </div>
-
-                <div class="news-card">
-                  <div class="news-media" data-yt="uJioRzsg9MI" data-title="TCB-VIO video">
-                    <video autoplay muted loop playsinline preload="auto" poster="images/news_tcbvio_poster.jpg" aria-hidden="true">
-                      <source src="images/news_tcbvio_preview.mp4" type="video/mp4">
-                    </video>
-                    <button type="button" class="news-play" aria-label="Play full video: TCB-VIO"><span class="news-play-icon"></span></button>
-                  </div>
                   <p class="news-caption">
                     <a href="https://sites.google.com/view/tcb-vio/home"><b>TCB-VIO</b></a>: 250 FPS tightly-coupled focal-plane visual inertial odometry
                     <br>
-                    <span class="news-venue">IEEE RA-L 2025 / ICRA 2026 &middot; <a href="https://www.youtube.com/watch?v=uJioRzsg9MI">YouTube</a></span>
+                    <span style="color:green; font-weight:bold;">IEEE RA-L 2025 / ICRA 2026</span>
                   </p>
                 </div>
-
+                <div class="news-dots">
+                  <button type="button" class="news-dot is-active" aria-label="Show slide 1"></button>
+                  <button type="button" class="news-dot" aria-label="Show slide 2"></button>
+                  <button type="button" class="news-dot" aria-label="Show slide 3"></button>
+                </div>
               </div>
             </td>
           </tr>
@@ -225,8 +209,8 @@
             </a>
             <br>
             <a href="https://wang-haitong.github.io/">Haitong Wang1</a>,
-            <a href="https://www.souren.xyz/">Souren Pashangpour*1</a>,
             <strong>Matthew Lisondra*1</strong>,
+            <a href="https://www.souren.xyz/">Souren Pashangpour*1</a>,
             <a href="https://yaseenrehman786.github.io/">Yaseen Rehman1</a>,
             <a href="https://www.mie.utoronto.ca/faculty_staff/nejat/">Goldie Nejat1</a>
             <br>
@@ -246,19 +230,21 @@
             <br>
             <p></p>
             <p>
-              Introduced ViSiR-Parkour, a novel visual sim-to-real architecture for generalizable legged robot parkour in the wild
+              Introduced ViSiR-Parkour for generalizable legged robot parkour in the wild
               <br>
-              Trained a single teacher policy with privileged observations on a scaled-up distribution of diverse primitive and combination terrains
+              Trained a privileged teacher policy on diverse primitive and combination terrains
               <br>
-              Proposed a progress-aware terrain reallocation (PATR) curriculum that reallocates training robots to terrain types requiring further learning
+              Proposed a progress-aware terrain reallocation (PATR) curriculum driven by success rates
               <br>
-              Trained a visual student policy with hybrid policy learning, combining teacher supervision with task reward optimization
+              Trained a visual student policy via teacher supervision and task reward optimization
               <br>
-              First to apply learning-based stereo matching to legged robot parkour, producing clean metric depth consistent with simulation
+              First to apply learning-based stereo matching to legged robot parkour
               <br>
-              Enabled direct policy transfer without depth-noise augmentation or real-world policy fine-tuning
+              Turned onboard stereo into clean metric depth consistent with simulated training inputs
               <br>
-              Demonstrated across diverse indoor and outdoor terrains, with generalization to unseen terrains improving as training terrain types scale
+              Enabled direct policy transfer without depth-noise augmentation or real-world fine-tuning
+              <br>
+              Generalized to unseen terrains, improving as the number of training terrain types grows
             </p>
           </td>
         </tr>
@@ -266,16 +252,16 @@
 
         <tr>
           <td style="padding:20px;width:25%;vertical-align:middle">
-            <img src="images/2026_roman_expressmm.gif" alt="ExpressMM mobile manipulator human-robot interaction" width="200" height="202">
+            <img src="images/2026_roman_expressmm.gif" alt="ExpressMM mobile manipulator" width="200" height="202">
           </td>
           <td width="75%" valign="middle">
             <a href="https://ieeexplore.ieee.org/document/11714810">
               <papertitle>[2] ExpressMM: Expressive Mobile Manipulation Behaviors in Human-Robot Interactions</papertitle>
             </a>
             <br>
+            <strong>Matthew Lisondra*1</strong>,
             <a href="https://www.souren.xyz/">Souren Pashangpour*1</a>,
             <a href="https://wang-haitong.github.io/">Haitong Wang*1</a>,
-            <strong>Matthew Lisondra*1</strong>,
             <a href="https://www.mie.utoronto.ca/faculty_staff/nejat/">Goldie Nejat1</a>
             <br>
             (1University of Toronto)
@@ -292,19 +278,19 @@
             <br>
             <p></p>
             <p>
-              Developed ExpressMM, a novel framework for expressive mobile manipulation behaviors during collaborative HRI tasks
+              Developed ExpressMM, a framework for expressive mobile manipulation behaviors in HRI
               <br>
-              Integrated a high-level language-guided planner based on a vision-language model (VLM) for perception and conversational reasoning
+              Integrated a high-level VLM-based planner for perception and conversational reasoning
               <br>
-              Combined the planner with a low-level vision-language-action (VLA) policy to generate expressive robot behaviors
+              Combined with a low-level vision-language-action (VLA) policy for expressive behaviors
               <br>
-              Supported interruptible interactions, allowing users to update or redirect the robot's instructions during task execution
+              Supported interruptible interactions so users can update or redirect the robot mid-task
               <br>
-              Demonstrated on a mobile manipulator assisting a human in a collaborative assembly scenario
+              Demonstrated on a mobile manipulator assisting a human in a collaborative assembly task
               <br>
               Conducted an audience-based evaluation of live HRI demonstrations
               <br>
-              Observers clearly interpreted the robot's actions and intentions, and found it useful, predictable and safe
+              Observers found the robot's intent clear, and its behavior useful, predictable and safe
             </p>
           </td>
         </tr>
@@ -342,19 +328,33 @@
             <br>
             <p></p>
             <p>
-              Introduced SplatSearch, a novel architecture for Instance Image Goal Navigation (IIN) in unknown environments  
+              Introduced SplatSearch, a novel architecture for
               <br>
-              Leveraged sparse-view 3D Gaussian Splatting (3DGS) to reconstruct environments and render multiple novel viewpoints  
+              Instance Image Goal Navigation (IIN) in unknown environments  
               <br>
-              Developed a View-Consistent Image Completion Network (VCICN), a multi-view diffusion model for inpainting missing regions in rendered views  
+              Leveraged sparse-view 3D Gaussian Splatting (3DGS) to reconstruct environments
               <br>
-              Enabled viewpoint-invariant goal recognition by combining geometry-based rendering with diffusion-based inpainting  
+              and render multiple novel viewpoints  
               <br>
-              Proposed a frontier exploration strategy that fuses semantic context from goal images with visual context from synthesized views  
+              Developed a View-Consistent Image Completion Network (VCICN),
               <br>
-              Allowed robots to prioritize frontiers that are both semantically and visually relevant to the search target  
+              a multi-view diffusion model for inpainting missing regions in rendered views  
               <br>
-              Outperformed state-of-the-art IIN methods in Success Rate and Success Path Length in photorealistic and real-world environments  
+              Enabled viewpoint-invariant goal recognition by combining
+              <br>
+              geometry-based rendering with diffusion-based inpainting  
+              <br>
+              Proposed a frontier exploration strategy that fuses semantic context
+              <br>
+              from goal images with visual context from synthesized views  
+              <br>
+              Allowed robots to prioritize frontiers that are both semantically
+              <br>
+              and visually relevant to the search target  
+              <br>
+              Outperformed state-of-the-art IIN methods in Success Rate and Success Path Length
+              <br>
+              in photorealistic and real-world environments  
             </p>
           </td>
         </tr>
@@ -434,11 +434,15 @@
             <p>
               Presents a novel technique capable of generating geometric maps from WiFi signals
               <br>
-              A novel algorithm that is capable of generating geometric maps using WiFi signals received from multiple routers
+              A novel algorithm that is capable of generating geometric maps
+              <br>
+              using WiFi signals received from multiple routers
               <br>
               Benchmarking the WiFi-generated maps with Lidar-generated maps by comparing the area,
               <br>
-              number of data points, RSSI prediction True/False setting, RSSI accuracy percentage, IOU and MSE scores
+              number of data points, RSSI prediction True/False setting,
+              <br>
+              RSSI accuracy percentage, IOU and MSE scores
               <br>
               Evaluation on real-world collected from indoor spaces
             </p>
@@ -473,17 +477,29 @@
             <p>
               Presents the first systematic review of foundation models integrated into mobile service robotics
               <br>
-              Identifies and categorizes the core challenges in embodied AI: multimodal sensor fusion, real-time decision-making, task generalization, and effective human-robot interaction
+              Identifies and categorizes the core challenges in embodied AI: multimodal sensor fusion,
               <br>
-              Analyzes how foundation models (LLMs, VLMs, MLLMs, VLAs) enable real-time sensor fusion, language-conditioned control, and adaptive task execution
+              real-time decision-making, task generalization, and effective human-robot interaction
               <br>
-              Examines real-world deployments across domestic assistance, healthcare, and service automation domains
+              Analyzes how foundation models (LLMs, VLMs, MLLMs, VLAs) enable real-time sensor fusion,
               <br>
-              Demonstrates the transformative role of foundation models in enabling scalable, adaptable, and semantically-grounded robot behavior
+              language-conditioned control, and adaptive task execution
               <br>
-              Proposes future research directions emphasizing predictive scaling laws, autonomous long-term adaptation, and cross-embodiment generalization
+              Examines real-world deployments across domestic assistance,
               <br>
-              Highlights the need for robust and efficient deployment of foundation models in human-centric robotic systems
+              healthcare, and service automation domains
+              <br>
+              Demonstrates the transformative role of foundation models in enabling
+              <br>
+              scalable, adaptable, and semantically-grounded robot behavior
+              <br>
+              Proposes future research directions emphasizing predictive scaling laws,
+              <br>
+              autonomous long-term adaptation, and cross-embodiment generalization
+              <br>
+              Highlights the need for robust and efficient deployment
+              <br>
+              of foundation models in human-centric robotic systems
             </p>
           </td>
         </tr>
@@ -625,7 +641,9 @@
               <br>
               Uncertainty propagation for BIT-VO's pose as it is based on binary-edge-based descriptor extraction
               <br>
-              Extensive real-world comparison against BIT-VO, with ground-truth obtained using a motion capture system
+              Extensive real-world comparison against BIT-VO,
+              <br>
+              with ground-truth obtained using a motion capture system
             </p>
           </td>
         </tr>
@@ -659,7 +677,9 @@
               <br>
               Designed an algorithm for VIO using Focal-Plane Binary Features 
               <br>
-              Implemented the FPSP vision- IMU-fused estimation algorithm on a mobile device for offline and online real-world testing
+              Implemented the FPSP vision- IMU-fused estimation algorithm on a mobile device
+              <br>
+              for offline and online real-world testing
               <br>
               Evaluate the performance, benchmarking against FPSP vision-alone and ground-truth data
               <br>
@@ -714,9 +734,9 @@
                   <li><a href="https://www.linkedin.com/in/kevin-hsu-38665826b/">Kevin Hsu</a>, University of Toronto, MASc</li>
                   <li><a href="https://www.linkedin.com/in/sourabh-satheesh-prasad/">Sourabh Prasad</a>, University of Toronto, Master of Engineering (MEng)</li>
                   <li><a href="https://www.linkedin.com/in/archita7/">Archita Srivastava</a>, Simon Fraser University, Computer Science</li>
-                  <li><a href="https://www.linkedin.com/in/mashrufa-orchi/">Mashrufa</a>, Toronto Metropolitan University, Computer Science</li>
+                  <li><a href="https://www.linkedin.com/in/mashrufa-orchi/">Mashrufa Orchi</a>, Toronto Metropolitan University, Computer Science</li>
                   <li><a href="https://www.linkedin.com/in/jacknguyen-mec/">Jack Nguyen</a>, Toronto Metropolitan University, Mechanical Engineering</li>
-                  <li><a href="https://kimjunseo.com/">Junseo Kim</a> <b>(Now at KTH Royal Institute of Technology, Stockholm)</b>, Capstone: <a href="https://kimjunseo.com/publication/jason-capstone/Final_Report_Capstone.pdf">Autonomous Truck Navigation with Trailer Integration via Natural Language Processing (NLP)</a></li>
+                  <li><a href="https://kimjunseo.com/">Junseo Kim</a>, KTH Royal Institute of Technology, Stockholm</li>
               </ul>
             </td>
           </tr>
@@ -729,7 +749,7 @@
               <p>
                 I am affiliated with several teaching institutions, teaching Physics (Advanced) and Computer Science. Select students I have taught:
               </p>
-              <ul>
+              <ul class="three-col">
                   <li>H. Li</li>
                   <li>L. Liang</li>
                   <li>N. Feng</li>
@@ -768,7 +788,7 @@
                   <li>S. Fan</li>
               </ul>
               <p>
-                More information as well as students taught can be found on my <a href="data/Matthew_Lisondra_CV.pdf"> Curriculum Vitae (CV)</a>.
+                More information as well as students taught can be found on my <a href="Matthew-Lisondra-CV.pdf">Curriculum Vitae (CV)</a>.
               </p>
             </td>
           </tr>
@@ -794,9 +814,8 @@
                     </td>
                   </tr>
                 </tbody></table>
-                <p style="text-align:center;font-size:small;">
-                  <!-- TODO: replace "#" below with the hiring link -->
-                  gausyn and Doe are hiring. If interested, please click <a href="#">here</a>.
+                <p style="text-align:center;">
+                  gausyn and Doe are hiring. If interested, please click <a href="mailto:hello@gausyn.com,james@doe.care" id="hiring-link">here</a>.
                 </p>
                 <br>
                 <p>
@@ -825,60 +844,105 @@
     </tr>
   </table>
 
-  <a href="#top" id="back-to-top" aria-label="Back to top">&#8593; Back to top</a>
+  <dialog id="hiring-dialog" aria-labelledby="hiring-title">
+    <div class="hiring-inner">
+      <p id="hiring-title">Who would you like to email?</p>
+      <p><a href="mailto:hello@gausyn.com">gausyn (hello@gausyn.com)</a></p>
+      <p><a href="mailto:james@doe.care">Doe (james@doe.care)</a></p>
+      <form method="dialog"><button type="submit">Close</button></form>
+    </div>
+  </dialog>
 
   <script>
     (function () {
-      // Back to top: show the button once the page has been scrolled down a bit.
-      var topBtn = document.getElementById('back-to-top');
-      function toggleTopBtn() {
-        if (window.pageYOffset > 400) topBtn.classList.add('show');
-        else topBtn.classList.remove('show');
-      }
-      window.addEventListener('scroll', toggleTopBtn, { passive: true });
-      toggleTopBtn();
+      // Selected News slideshow: each clip plays once, then the next slide shows.
+      var root = document.getElementById('news-carousel');
+      if (root) {
+        var track = root.querySelector('.news-track');
+        var videos = root.querySelectorAll('.news-slide video');
+        var captions = root.querySelectorAll('.news-caption');
+        var dots = root.querySelectorAll('.news-dot');
+        var count = videos.length;
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var current = 0;
+        var hovered = false;
+        var inView = true;
+        var fallbackTimer = null;
 
-      // Selected News: muted previews loop while on screen; clicking swaps in the full YouTube video.
-      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var boxes = document.querySelectorAll('.news-media');
-      var observer = null;
-
-      function tryPlay(video) {
-        var p = video.play();
-        if (p && p.catch) p.catch(function () {});
-      }
-
-      if ('IntersectionObserver' in window) {
-        observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting && !reduceMotion) tryPlay(entry.target);
-            else entry.target.pause();
-          });
-        }, { threshold: 0.1 });
-      }
-
-      Array.prototype.forEach.call(boxes, function (box) {
-        var video = box.querySelector('video');
-        var button = box.querySelector('.news-play');
-        if (video) {
-          if (reduceMotion) { video.removeAttribute('autoplay'); video.pause(); }
-          if (observer) observer.observe(video);
-        }
-        button.addEventListener('click', function () {
-          if (video) {
-            video.pause();
-            if (observer) observer.unobserve(video);
+        var resume = function () {
+          clearTimeout(fallbackTimer);
+          if (!inView || reduceMotion) return;
+          var p = videos[current].play();
+          if (p && p.catch) {
+            // If a clip cannot play (e.g. autoplay blocked), still move on after a while.
+            p.catch(function () { fallbackTimer = setTimeout(next, 8000); });
           }
-          var iframe = document.createElement('iframe');
-          iframe.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1';
-          iframe.title = box.getAttribute('data-title') || 'YouTube video';
-          iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-          iframe.setAttribute('allowfullscreen', '');
-          iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-          box.innerHTML = '';
-          box.appendChild(iframe);
+        };
+        var show = function (i) {
+          current = (i + count) % count;
+          track.style.transform = 'translateX(' + (-100 * current) + '%)';
+          for (var k = 0; k < count; k++) {
+            captions[k].classList.toggle('is-active', k === current);
+            dots[k].classList.toggle('is-active', k === current);
+            if (k !== current) videos[k].pause();
+          }
+          videos[current].currentTime = 0;
+          resume();
+        };
+        var next = function () { show(current + 1); };
+        var prev = function () { show(current - 1); };
+
+        Array.prototype.forEach.call(videos, function (v, k) {
+          v.addEventListener('ended', function () {
+            if (k !== current) return;
+            if (hovered) { v.currentTime = 0; resume(); } else { next(); }
+          });
         });
-      });
+        Array.prototype.forEach.call(dots, function (d, k) {
+          d.addEventListener('click', function () { show(k); });
+        });
+        root.querySelector('.news-prev').addEventListener('click', prev);
+        root.querySelector('.news-next').addEventListener('click', next);
+        root.addEventListener('mouseenter', function () { hovered = true; });
+        root.addEventListener('mouseleave', function () { hovered = false; });
+
+        // Swipe on touch screens.
+        var touchX = null;
+        root.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+        root.addEventListener('touchend', function (e) {
+          if (touchX === null) return;
+          var dx = e.changedTouches[0].clientX - touchX;
+          touchX = null;
+          if (Math.abs(dx) > 40) { if (dx < 0) next(); else prev(); }
+        });
+
+        // Only play while the slideshow is on screen.
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            inView = entries[0].isIntersecting;
+            if (inView) resume();
+            else { clearTimeout(fallbackTimer); videos[current].pause(); }
+          }, { threshold: 0.2 }).observe(root);
+        }
+
+        show(0);
+      }
+
+      // Hiring link: small window to choose who to email.
+      var hiringLink = document.getElementById('hiring-link');
+      var dialog = document.getElementById('hiring-dialog');
+      if (hiringLink && dialog && typeof dialog.showModal === 'function') {
+        hiringLink.addEventListener('click', function (e) {
+          e.preventDefault();
+          dialog.showModal();
+        });
+        dialog.addEventListener('click', function (e) {
+          if (e.target === dialog) dialog.close(); // click outside the box
+        });
+        Array.prototype.forEach.call(dialog.querySelectorAll('a'), function (a) {
+          a.addEventListener('click', function () { dialog.close(); });
+        });
+      }
     })();
   </script>
 
