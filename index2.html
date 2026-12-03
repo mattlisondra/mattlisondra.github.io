@@ -1,0 +1,887 @@
+<!DOCTYPE HTML>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <title>Matthew Lisondra</title>
+  
+  <meta name="author" content="Matthew Lisondra">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <link rel="stylesheet" type="text/css" href="stylesheet.css">
+  <link rel="icon" type="image/png" href="images/matthew_lisondra_icon.png">
+  <style>
+    html { scroll-behavior: smooth; }
+
+    /* Selected News: 3x1 panel of video previews */
+    .news-grid { display: flex; gap: 16px; }
+    .news-card { flex: 1 1 0; min-width: 0; }
+    .news-media {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      background: #111; border-radius: 8px; overflow: hidden;
+    }
+    .news-media video,
+    .news-media iframe {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      border: 0; display: block; object-fit: cover;
+    }
+    .news-play {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .news-play-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(0, 0, 0, 0.55); position: relative;
+      transition: background 0.2s ease-in-out, transform 0.2s ease-in-out;
+    }
+    .news-play-icon::after {
+      content: ""; position: absolute; top: 50%; left: 54%;
+      transform: translate(-50%, -50%);
+      border-style: solid; border-width: 9px 0 9px 15px;
+      border-color: transparent transparent transparent #fff;
+    }
+    .news-play:hover .news-play-icon,
+    .news-play:focus-visible .news-play-icon { background: #f09228; transform: scale(1.08); }
+    .news-caption { margin: 8px 0 0 0; line-height: 1.4; }
+    .news-venue { color: #666; font-size: 13px; }
+    @media (max-width: 640px) {
+      .news-grid { flex-direction: column; }
+    }
+
+    /* Industry: 4 equal logo tiles */
+    .logo-cell { width: 25%; padding: 10px; text-align: center; vertical-align: middle; }
+    .logo-tile {
+      width: 100%; max-width: 150px; height: auto; aspect-ratio: 1 / 1; object-fit: cover;
+      border: 1px solid #e3e3e3; border-radius: 12px; display: inline-block;
+      transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+    a:hover .logo-tile,
+    a:focus .logo-tile { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+
+    /* Back to top */
+    #back-to-top {
+      position: fixed; right: 20px; bottom: 20px; z-index: 10;
+      padding: 8px 14px; border-radius: 20px;
+      background: #1772d0; color: #fff; font-size: 13px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease-in-out;
+    }
+    #back-to-top.show { opacity: 1; pointer-events: auto; }
+    #back-to-top:hover,
+    #back-to-top:focus { background: #f09228; color: #fff; }
+  </style>
+</head>
+
+<body>
+  <a id="top"></a>
+  <table style="width:100%;max-width:1000px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+    <tr style="padding:0px">
+      <td style="padding:0px">
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+          <tr style="padding:0px">
+            <td style="padding:2.5%;width:63%;vertical-align:middle">
+              <p style="text-align:center">
+                <name>Matthew Lisondra</name>
+              </p>
+              <p>I am currently a Researcher of Robotics at the <a href="https://robotics.utoronto.ca/">University of Toronto Robotics Institute</a>.
+              </p>
+              <p>
+                 My research focuses on Robot Perception, Robot Learning, Computer Vision, Simultaneous Localization and Mapping (SLAM), Autonomous/Intelligent Systems Algorithms, High Framerate Processing Low-Power Unconventional Sensing, 3D Scene Representations and Embodied AI.
+              </p>
+              <heading>Research Affiliations</heading>
+              <p>
+                I am affiliated with the following research labs:
+              </p>
+
+              <ul>
+                <li><a href="http://asblab.mie.utoronto.ca/">Autonomous Systems and Biomechatronics Lab (ASB)</a> directed by Dr. G. Nejat</li>
+                <li><a href="https://sajad-saeedi.ca/">Robotics and Computer Vision Laboratory (RCVL)</a> directed by Dr. S. Saeedi</li>
+                <li><a href="https://www.torontomu.ca/mechanical-industrial-mechatronics/research/#!accordion-1574283287653-haptics-and-telerobotics-laboratory--haptel-">Haptics and Telerobotics Laboratory (HapTel)</a> directed by Dr. K. Zareinia</li>
+                <li><a href="https://ingenuitylabs.queensu.ca/">Ingenuity Labs Research Institute</a> (with Dr. A. Wu)</li>
+
+            </ul>
+              <p style="text-align:center">
+                <a href="mailto:lisondra@mie.utoronto.ca">Email</a> &nbsp;/&nbsp;
+                <a href="https://www.linkedin.com/in/mattlisondra">LinkedIn</a> &nbsp;/&nbsp;
+                <a href="https://scholar.google.com/citations?user=IQqguaIAAAAJ&hl=en">Google Scholar</a> 
+                <!-- &nbsp;/&nbsp;
+                <a href="https://www.researchgate.net/profile/Matthew-Lisondra">Research Gate</a> &nbsp;/&nbsp;
+                <a href="https://github.com/mattlisondra">GitHub</a> -->
+              </p>
+            </td>
+            <td style="padding:2.5%;width:40%;max-width:40%">
+              <img style="width:70%;max-width:70%" alt="profile photo" src="images/matthew_lisondra.png" class="hoverZoomLink">
+            </td>
+          </tr>
+        </tbody></table>
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <tr>
+            <td style="padding:20px;width:100%;vertical-align:middle">
+              <heading>Education</heading>              
+              <p>
+                <a href="https://robotics.utoronto.ca/">UofT Robotics Institute</a>, <a href="https://www.utoronto.ca/">University of Toronto</a> PhD, Doctor of Philosophy (Mechanical Engineering)
+              </p>
+              <ul>
+                  <li>Focus: Robot Perception, Robot Learning, Computer Vision</li>
+                  <li>Leveraging LLM and VLM agents w/ Computer Vision for Robot Learning</li>
+                  <li>Research at the <a href="https://robotics.utoronto.ca/">University of Toronto Robotics Institute</a></li>
+                  <li>Supervised by: <a href="https://www.mie.utoronto.ca/faculty_staff/nejat/">Dr. G. Nejat</a> of the <a href="http://asblab.mie.utoronto.ca/">ASB Lab</a></li>
+              </ul>
+              <p>
+                <a href="https://sajad-saeedi.ca/">Robotics and Computer Vision Laboratory (RCVL)</a> MASc, Master’s of Applied Science (Mechanical Engineering)
+              </p>
+              <ul>
+                  <li>Focus: Computer Vision and Visual-Inertial SLAM</li>
+                  <li>Designed the first 6-DOF Visual Inertial Odometry on FPSPs (BIT-VIO)</li>
+                  <li>Thesis Published, Presentation in <a href="https://2024.ieee-icra.org/">Yokohama, Japan for IEEE 2024 ICRA</a></li>
+                  <li>Collaboration with Imperial College London and University of Manchester</li>
+                  <li>Supervised by: <a href="https://www.torontomu.ca/mechanical-industrial-mechatronics/people/faculty/sajad-saeedi/">Dr. S. Saeedi</a> of <a href="https://sajad-saeedi.ca/">RCVL</a>, <a href="https://www.torontomu.ca/mechanical-industrial-mechatronics/people/faculty/kourosh-zareinia/">Dr. K. Zareinia</a> of <a href="https://www.torontomu.ca/mechanical-industrial-mechatronics/research/#!accordion-1574283287653-haptics-and-telerobotics-laboratory--haptel-">HapTel Lab</a></li>
+              </ul>
+              <p>
+                <a href="https://www.physics.utoronto.ca/">Physics</a>, <a href="https://www.utoronto.ca/">University of Toronto</a> HBSc, Honours Bachelor of Science (Physics and Computer Science)
+              </p>
+              <ul>
+                  <li>Focus: Robotic Mechanics, Probability, TS-Analysis, Computational Physics</li>
+                  <li>Research: Time Series Analysis on Global Temperature, Sea Level Pressure</li>
+                  <li>Research: Helium-Neon Laser Analysis (Reviewed by <a href="https://www.physics.utoronto.ca/~vutha/">Dr. A. Vutha</a>)</li>
+                  <li>Research: Percolation via Random Processes Monte Carlo,  Porous Rock</li>
+                  <li>Collaborated with: <a href="https://www.physics.utoronto.ca/members/jones-dylan/">Dr. D. Jones</a> of <a href="https://jones-group.physics.utoronto.ca/">APCM Group</a></li>
+              </ul>
+            </td>
+          </tr>
+        </tbody></table>
+
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <tr>
+            <td style="padding:20px;width:100%;vertical-align:middle">
+              <heading>Selected News</heading>
+              <p></p>
+              <div class="news-grid">
+
+                <div class="news-card">
+                  <div class="news-media" data-yt="JxVOMCtr80c" data-title="ViSiR-Parkour video">
+                    <video autoplay muted loop playsinline preload="auto" poster="images/news_visir_poster.jpg" aria-hidden="true">
+                      <source src="images/news_visir_preview.mp4" type="video/mp4">
+                    </video>
+                    <button type="button" class="news-play" aria-label="Play full video: ViSiR-Parkour"><span class="news-play-icon"></span></button>
+                  </div>
+                  <p class="news-caption">
+                    <a href="https://visir-parkour.github.io/"><b>ViSiR-Parkour</b></a>: Visual sim-to-real legged robot parkour in the wild
+                    <br>
+                    <span class="news-venue">IEEE T-RO (In Review) &middot; <a href="https://www.youtube.com/watch?v=JxVOMCtr80c&feature=youtu.be">YouTube</a></span>
+                  </p>
+                </div>
+
+                <div class="news-card">
+                  <div class="news-media" data-yt="vgkZqu9gLpA" data-title="SplatSearch video">
+                    <video autoplay muted loop playsinline preload="auto" poster="images/news_splatsearch_poster.jpg" aria-hidden="true">
+                      <source src="images/news_splatsearch_preview.mp4" type="video/mp4">
+                    </video>
+                    <button type="button" class="news-play" aria-label="Play full video: SplatSearch"><span class="news-play-icon"></span></button>
+                  </div>
+                  <p class="news-caption">
+                    <a href="https://splat-search.github.io/"><b>SplatSearch</b></a>: Instance image goal navigation with 3D Gaussian Splatting and diffusion models
+                    <br>
+                    <span class="news-venue">IEEE RA-L (In Review) &middot; <a href="https://www.youtube.com/watch?si=N8n-OwlhugrxnyZC&v=vgkZqu9gLpA&feature=youtu.be">YouTube</a></span>
+                  </p>
+                </div>
+
+                <div class="news-card">
+                  <div class="news-media" data-yt="uJioRzsg9MI" data-title="TCB-VIO video">
+                    <video autoplay muted loop playsinline preload="auto" poster="images/news_tcbvio_poster.jpg" aria-hidden="true">
+                      <source src="images/news_tcbvio_preview.mp4" type="video/mp4">
+                    </video>
+                    <button type="button" class="news-play" aria-label="Play full video: TCB-VIO"><span class="news-play-icon"></span></button>
+                  </div>
+                  <p class="news-caption">
+                    <a href="https://sites.google.com/view/tcb-vio/home"><b>TCB-VIO</b></a>: 250 FPS tightly-coupled focal-plane visual inertial odometry
+                    <br>
+                    <span class="news-venue">IEEE RA-L 2025 / ICRA 2026 &middot; <a href="https://www.youtube.com/watch?v=uJioRzsg9MI">YouTube</a></span>
+                  </p>
+                </div>
+
+              </div>
+            </td>
+          </tr>
+        </tbody></table>
+
+
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+        <tr>
+          <td style="padding:20px;width:100%;vertical-align:middle">
+            <heading>Selected Publications/Works</heading>
+          </td>
+        </tr>
+        </tbody></table>
+
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+
+        <tr>
+          <td style="padding:20px;width:25%;vertical-align:middle">
+            <img src="images/2026_tro_visir.gif" alt="ViSiR-Parkour legged robot parkour" width="200" height="202">
+          </td>
+          <td width="75%" valign="middle">
+            <a href="https://visir-parkour.github.io/">
+              <papertitle>[1] ViSiR-Parkour: Visual Sim-to-Real Locomotion for Scalable and Generalizable Legged Robot In-the-Wild Parkour</papertitle>
+            </a>
+            <br>
+            <a href="https://wang-haitong.github.io/">Haitong Wang1</a>,
+            <a href="https://www.souren.xyz/">Souren Pashangpour*1</a>,
+            <strong>Matthew Lisondra*1</strong>,
+            <a href="https://yaseenrehman786.github.io/">Yaseen Rehman1</a>,
+            <a href="https://www.mie.utoronto.ca/faculty_staff/nejat/">Goldie Nejat1</a>
+            <br>
+            (1University of Toronto)
+            <br>
+            <em>IEEE Transactions on Robotics (T-RO)</em>, 2026
+            <br>
+            <span style="color:red; font-weight:bold;">(In Review)</span>
+            <br>
+            <a href="data/Wang2026TRO.bib">bibtex</a>
+            /
+            <a href="https://visir-parkour.github.io/">Project Webpage</a>
+            /
+            <a href="https://arxiv.org/abs/2611.39105">PDF</a>
+            /
+            <a href="https://www.youtube.com/watch?v=JxVOMCtr80c&feature=youtu.be">Video</a><br />
+            <br>
+            <p></p>
+            <p>
+              Introduced ViSiR-Parkour, a novel visual sim-to-real architecture for generalizable legged robot parkour in the wild
+              <br>
+              Trained a single teacher policy with privileged observations on a scaled-up distribution of diverse primitive and combination terrains
+              <br>
+              Proposed a progress-aware terrain reallocation (PATR) curriculum that reallocates training robots to terrain types requiring further learning
+              <br>
+              Trained a visual student policy with hybrid policy learning, combining teacher supervision with task reward optimization
+              <br>
+              First to apply learning-based stereo matching to legged robot parkour, producing clean metric depth consistent with simulation
+              <br>
+              Enabled direct policy transfer without depth-noise augmentation or real-world policy fine-tuning
+              <br>
+              Demonstrated across diverse indoor and outdoor terrains, with generalization to unseen terrains improving as training terrain types scale
+            </p>
+          </td>
+        </tr>
+
+
+        <tr>
+          <td style="padding:20px;width:25%;vertical-align:middle">
+            <img src="images/2026_roman_expressmm.gif" alt="ExpressMM mobile manipulator human-robot interaction" width="200" height="202">
+          </td>
+          <td width="75%" valign="middle">
+            <a href="https://ieeexplore.ieee.org/document/11714810">
+              <papertitle>[2] ExpressMM: Expressive Mobile Manipulation Behaviors in Human-Robot Interactions</papertitle>
+            </a>
+            <br>
+            <a href="https://www.souren.xyz/">Souren Pashangpour*1</a>,
+            <a href="https://wang-haitong.github.io/">Haitong Wang*1</a>,
+            <strong>Matthew Lisondra*1</strong>,
+            <a href="https://www.mie.utoronto.ca/faculty_staff/nejat/">Goldie Nejat1</a>
+            <br>
+            (1University of Toronto)
+            <br>
+            <span style="color:green; font-weight:bold;"><em>IEEE International Conference on Robot and Human Interactive Communication (RO-MAN)</em>, 2026</span>
+            <br>
+            <a href="data/Pashangpour2026ROMAN.bib">bibtex</a>
+            /
+            <a href="https://arxiv.org/abs/2604.05320">PDF</a>
+            /
+            <a href="https://ieeexplore.ieee.org/document/11714810">IEEE Xplore</a>
+            /
+            <a href="https://youtu.be/iQOgSNQzFeI">Video</a><br />
+            <br>
+            <p></p>
+            <p>
+              Developed ExpressMM, a novel framework for expressive mobile manipulation behaviors during collaborative HRI tasks
+              <br>
+              Integrated a high-level language-guided planner based on a vision-language model (VLM) for perception and conversational reasoning
+              <br>
+              Combined the planner with a low-level vision-language-action (VLA) policy to generate expressive robot behaviors
+              <br>
+              Supported interruptible interactions, allowing users to update or redirect the robot's instructions during task execution
+              <br>
+              Demonstrated on a mobile manipulator assisting a human in a collaborative assembly scenario
+              <br>
+              Conducted an audience-based evaluation of live HRI demonstrations
+              <br>
+              Observers clearly interpreted the robot's actions and intentions, and found it useful, predictable and safe
+            </p>
+          </td>
+        </tr>
+
+
+        <tr>
+          <td style="padding:20px;width:25%;vertical-align:middle">
+            <img src="images/splatsearch_video-compressed.gif" alt="secure" width="200" height="202">
+          </td>
+          <td width="75%" valign="middle">
+            <a href="https://splat-search.github.io/">
+              <papertitle>[3] SplatSearch: Instance Image Goal Navigation for Mobile Robots using 3D Gaussian Splatting and Diffusion Models</papertitle>
+            </a>
+            <br>
+            <a href="https://quest2gm.github.io/">Siddarth Narasimhan12</a>,
+            <strong>Matthew Lisondra1</strong>,
+            <a href="https://wang-haitong.github.io/">Haitong Wang1</a>,
+            <a href="https://www.mie.utoronto.ca/faculty_staff/nejat/">Goldie Nejat1</a>
+            <br>
+            (1University of Toronto, 2SyncereAI)
+            <br>
+            <em>IEEE Robotics and Automation Letters (RA-L)</em>, 2026
+            <br>
+            <span style="color:red; font-weight:bold;">(In Review)</span>
+            <br>
+            <a href="data/Narasimhan2026RAL.bib">bibtex</a>
+            /
+            <a href="https://splat-search.github.io/">Project Webpage</a>
+            /
+            <a href="https://arxiv.org/abs/2511.12972">PDF</a>
+            /
+            <a href="https://www.youtube.com/watch?si=N8n-OwlhugrxnyZC&v=vgkZqu9gLpA&feature=youtu.be">Video</a>
+            /
+            <a href="https://github.com/Quest2GM/SplatSearch">Code</a><br />
+            <br>
+            <p></p>
+            <p>
+              Introduced SplatSearch, a novel architecture for Instance Image Goal Navigation (IIN) in unknown environments  
+              <br>
+              Leveraged sparse-view 3D Gaussian Splatting (3DGS) to reconstruct environments and render multiple novel viewpoints  
+              <br>
+              Developed a View-Consistent Image Completion Network (VCICN), a multi-view diffusion model for inpainting missing regions in rendered views  
+              <br>
+              Enabled viewpoint-invariant goal recognition by combining geometry-based rendering with diffusion-based inpainting  
+              <br>
+              Proposed a frontier exploration strategy that fuses semantic context from goal images with visual context from synthesized views  
+              <br>
+              Allowed robots to prioritize frontiers that are both semantically and visually relevant to the search target  
+              <br>
+              Outperformed state-of-the-art IIN methods in Success Rate and Success Path Length in photorealistic and real-world environments  
+            </p>
+          </td>
+        </tr>
+
+
+        <tr>
+          <td style="padding:20px;width:25%;vertical-align:middle">
+            <img src="images/2025_ral_povnet.png" alt="secure" width="200" height="202">
+          </td>
+          <td width="75%" valign="middle">
+            <a href="https://arxiv.org/pdf/2602.00131">
+              <papertitle>[4] PovNet+: A Deep Learning Architecture for Socially Assistive Robots <br>to Learn and Assist with Multiple Activities of Daily Living</papertitle>
+            </a>
+            <br>
+            <strong>Matthew Lisondra*1</strong>,
+            <a href="https://www.souren.xyz/">Souren Pashangpour*1</a>,
+            <a href="https://www.revolvesurgical.com/">Fraser Robinson2</a>,
+            <a href="https://www.mie.utoronto.ca/faculty_staff/nejat/">Goldie Nejat1</a>
+            <br>
+            (1University of Toronto, 2Resolve Surgical)
+            <br>
+            <span style="color:green; font-weight:bold;"><em>Taylor & Francis, Advanced Robotics</em>, 2026</span>
+            <br>
+            <span style="color:green; font-weight:bold;"><em>Special Issue on Robot and Human Interactive Communication</em></span>
+            <br>
+            <a href="data/Fraserbib.bib">bibtex</a>
+            /
+            <a href="https://arxiv.org/pdf/2602.00131">PDF</a>
+            <br>
+            <p></p>
+            <p>
+              Developed the first multimodal deep learning system for multi-activity ADL recognition in SARs  
+              <br>
+              Introduced ADL and motion embedding spaces to detect known, unseen, and atypical ADLs  
+              <br>
+              Proposed a user state estimation method using similarity functions for real-time ADL inference  
+              <br>
+              Enabled proactive HRI by allowing SARs to autonomously initiate context-aware assistive behaviors  
+              <br>
+              Overcame false positives and limited generalization in prior ADL recognition systems  
+              <br>
+              Achieved higher classification accuracy than state-of-the-art human activity recognition models  
+              <br>
+              Validated in cluttered home-like environments using the socially assistive robot Leia  
+              <br>
+              Adapted to diverse users by recognizing variable and non-standard ADL execution styles
+            </p>
+          </td>
+        </tr>
+          
+          
+        <tr>
+          <td style="padding:20px;width:25%;vertical-align:middle">
+            <img src="images/sfwgif3.gif" alt="secure" width="200" height="202">
+          </td>
+          <td width="75%" valign="middle">
+            <a href="https://sites.google.com/view/structure-from-wifi/journal-extension">
+              <papertitle>[5] Inverse k-visibility for RSSI-based Indoor Geometric Mapping</papertitle>
+            </a>
+            <br>
+            <strong>Matthew Lisondra*1</strong>,
+            <a href="https://kimjunseo.com/">Junseo Kim*2</a>,
+            <a href="https://www.cs.torontomu.ca/~bahoo/">Yeganeh Bahoo3</a>,
+            <a href="https://sajad-saeedi.ca/">Sajad Saeedi4</a>
+            <br>
+            (1University of Toronto, 2TU Delft, 3TMU, 4University College London)
+            <br>
+            <span style="color:green; font-weight:bold;"><em>Autonomous Robots</em>, 2026</span>
+            <br>
+            <a href="data/KimLisondra2024.bib">bibtex</a>
+            /
+            <a href="https://sites.google.com/view/structure-from-wifi/journal-extension">Project Webpage</a>
+            /
+            <a href="https://arxiv.org/abs/2408.07757">PDF</a>
+            <br>
+            <p></p>
+            <p>
+              Presents a novel technique capable of generating geometric maps from WiFi signals
+              <br>
+              A novel algorithm that is capable of generating geometric maps using WiFi signals received from multiple routers
+              <br>
+              Benchmarking the WiFi-generated maps with Lidar-generated maps by comparing the area,
+              <br>
+              number of data points, RSSI prediction True/False setting, RSSI accuracy percentage, IOU and MSE scores
+              <br>
+              Evaluation on real-world collected from indoor spaces
+            </p>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:20px;width:25%;vertical-align:middle">
+            <img src="images/2025_ram_embodiedai_foundation_models.png" alt="secure" width="200" height="202">
+          </td>
+          <td width="75%" valign="middle">
+            <a href="https://www.mdpi.com/2218-6581/15/3/55">
+              <papertitle>[6] Embodied AI with Foundation Models for Mobile Service Robots: A Systematic Review</papertitle>
+            </a>
+            <br>
+            <strong>Matthew Lisondra1</strong>,
+            Beno Benhabib1,
+            <a href="https://www.mie.utoronto.ca/faculty_staff/nejat/">Goldie Nejat1</a>
+            <br>
+            (1University of Toronto)
+            <br>
+            <span style="color:green; font-weight:bold;"><em>Robotics</em>, 2026</span>
+            <br>
+            <span style="color:green; font-weight:bold;"><em>Special Issue on Embodied Intelligence: Physical Human–Robot Interaction</em></span>
+            <br>
+            <a href="data/EmbodiedAIFoundationModelLisondra2025.bib">bibtex</a>
+            /
+            <a href="https://www.mdpi.com/2218-6581/15/3/55">PDF</a>
+            <br>
+            <br>
+            <p></p>
+            <p>
+              Presents the first systematic review of foundation models integrated into mobile service robotics
+              <br>
+              Identifies and categorizes the core challenges in embodied AI: multimodal sensor fusion, real-time decision-making, task generalization, and effective human-robot interaction
+              <br>
+              Analyzes how foundation models (LLMs, VLMs, MLLMs, VLAs) enable real-time sensor fusion, language-conditioned control, and adaptive task execution
+              <br>
+              Examines real-world deployments across domestic assistance, healthcare, and service automation domains
+              <br>
+              Demonstrates the transformative role of foundation models in enabling scalable, adaptable, and semantically-grounded robot behavior
+              <br>
+              Proposes future research directions emphasizing predictive scaling laws, autonomous long-term adaptation, and cross-embodiment generalization
+              <br>
+              Highlights the need for robust and efficient deployment of foundation models in human-centric robotic systems
+            </p>
+          </td>
+        </tr>
+
+          
+          <tr>
+          <td style="padding:20px;width:25%;vertical-align:middle">
+            <img src="images/mpusiconv3.png" alt="secure" width="200" height="202">
+          </td>
+          <td width="75%" valign="middle">
+            <a href="https://www.nature.com/articles/s44454-026-00029-1">
+              <papertitle>[7] High-Frequency Ultrasound Combined with Deep Learning Enables Identification and Size Estimation of Microplastics</papertitle>
+            </a>
+            <br>
+            <a href="https://ca.linkedin.com/in/navid-zarrabi">Navid Zarrabi2</a>,
+            <a href="https://ca.linkedin.com/in/ericstrohm">Eric Stohm3</a>,
+            <a href="https://ca.linkedin.com/in/hadi-rezvani-a56295b0">Hadi Rezvani4</a>,
+            <strong>Matthew Lisondra1</strong>,
+            <a href="https://www.yousefilab.ca/">Nariman Yousefi4</a>,
+            <a href="https://sajad-saeedi.ca/">Sajad Saeedi5</a>,
+            <a href="https://www.physics.ryerson.ca/mkolios/">Michael Kolios3</a>
+            <br>
+            (1University of Toronto, 2TMU, 3TMU Department of Physics, 4TMU Chem Eng, 5University College London)
+            <br>
+            <span style="color:green; font-weight:bold;"><em>Nature, npj Emerging Contaminants</em>, 2026</span>
+            <br>
+            <a href="data/Navid2026.bib">bibtex</a>
+            /
+            <a href="https://sites.google.com/view/mp-detection-classification/ultrasound-for-microplastics">Project Webpage</a>
+            /
+            <a href="https://www.nature.com/articles/s44454-026-00029-1">PDF</a>
+            /
+            <a href="https://github.com/naviiidz/HiFU-MiPNet">Code</a><br />
+            <br>
+            <p></p>
+            <p>
+              Developed a high-frequency ultrasound-based method for microplastic detection and sizing  
+              <br>
+              Designed a peak extraction technique to isolate strong backscatter signals for analysis  
+              <br>
+              Achieved 99.63% material classification accuracy using a custom 1D-CNN (PE, PMMA, steel, glass)  
+              <br>
+              Performed size estimation with a material-specific MLP achieving 99.97% accuracy  
+              <br>
+              Combined classification and sizing into an integrated machine learning pipeline  
+              <br>
+              Provides a fast, low-cost, and automated alternative to traditional spectroscopic methods  
+              <br>
+              Validated on a custom acoustic dataset, enabling potential for real-time in-situ monitoring
+            </p>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:20px;width:25%;vertical-align:middle">
+            <img src="images/tcbviogif2.gif" alt="secure" width="200" height="202">
+          </td>
+          <td width="75%" valign="middle">
+            <a href="https://sites.google.com/view/tcb-vio/home">
+              <papertitle>[8] TCB-VIO: Tightly-Coupled Focal-Plane Binary-Enhanced Visual Inertial Odometry</papertitle>
+            </a>
+            <br>
+            <strong>Matthew Lisondra*1</strong>,
+            <a href="https://kimjunseo.com/">Junseo Kim*2</a>,
+            Glenn Takashi Shimoda3,
+            <a href="https://sajad-saeedi.ca/">Sajad Saeedi4</a>
+            <br>
+            (1University of Toronto, 2TU Delft, 3TMU, 4University College London)
+            <br>
+            <span style="color:green; font-weight:bold;"><em>IEEE Robotics and Automation Letters (RA-L)</em>, 2025</span>
+            <br>
+            <span style="color:green; font-weight:bold;"><em>IEEE International Conference on Robotics and Automation (ICRA)</em>, 2026</span>
+            <br>
+            <a href="data/Lisondra2025RAL.bib">bibtex</a>
+            /
+            <a href="https://sites.google.com/view/tcb-vio/home">Project Webpage</a>
+            /
+            <a href="https://arxiv.org/abs/2510.03919">PDF</a>
+            /
+            <a href="https://www.youtube.com/watch?v=uJioRzsg9MI">Video</a><br /> 
+            <br>
+            <p></p>
+            <p>
+              Designed the first tightly-coupled 6-DoF Visual-Inertial Odometry for FPSPs (TCB-VIO)
+              <br>
+              Operates at 250 FPS with on-sensor binary edge input and 400 Hz IMU integration via MSCKF
+              <br>
+              Introduced binary-enhanced KLT tracker for robust and smooth feature tracking on SCAMP-5
+              <br>
+              Reduces latency and power via direct on-sensor SIMD processing with limited pixel memory
+              <br>
+              Outperforms VINS-Mono, ORB-SLAM3, and ROVIO under aggressive motion and fast dynamics
+              <br>
+              Achieves long, stable feature tracks in real-world tests with motion-capture ground truth
+              <br>
+              Extends OpenVINS tightly-coupled architecture for binary descriptors and high-speed tracking
+            </p>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:20px;width:25%;vertical-align:middle">
+            <img src="images/2024_icra_bitvio.png" alt="secure" width="200" height="202">
+          </td>
+          <td width="75%" valign="middle">
+            <a href="https://sites.google.com/view/bit-vio/home">
+              <papertitle>[9] Visual Inertial Odometry using Focal Plane Binary Features (BIT-VIO)</papertitle>
+            </a>
+            <br>
+            <strong>Matthew Lisondra*1</strong>,
+            <a href="https://kimjunseo.com/">Junseo Kim*2</a>,
+            <a href="https://rmurai.co.uk/">Riku Murai3</a>,
+            Koroush Zareinia4,
+            <a href="https://sajad-saeedi.ca/">Sajad Saeedi5</a>
+            <br>
+            (1University of Toronto, 2TU Delft, 3Imperial College London, 4TMU, 5University College London)
+            <br>
+            <span style="color:green; font-weight:bold;"><em>IEEE International Conference on Robotics and Automation (ICRA)</em>, 2024</span>
+            <br>
+            <a href="data/Lisondra2024arXiv.bib">bibtex</a>
+            /
+            <a href="https://sites.google.com/view/bit-vio/home">Project Webpage</a>
+            /
+            <a href="https://arxiv.org/abs/2403.09882">PDF</a>
+            /
+            <a href="https://youtu.be/fPKUfz9PFeY?si=ql6OnsAB2MCwi_wR">Video</a>
+            /
+            <a href="https://www.youtube.com/watch?v=fyF1-jJbuf4">Presentation in Yokohama, Japan</a>
+            
+            <br /> 
+            <br>
+            <p></p>
+            <p>
+              Designed the first 6-DOF Visual Inertial Odometry on FPSPs (BIT-VIO)
+              <br>
+              Efficient VIO operating and correcting by loosely-coupled sensor-fusion iEKF at 300 FPS 
+              <br>
+              using predictions from IMU measurements obtained at 400 Hz
+              <br>
+              Uncertainty propagation for BIT-VO's pose as it is based on binary-edge-based descriptor extraction
+              <br>
+              Extensive real-world comparison against BIT-VO, with ground-truth obtained using a motion capture system
+            </p>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:20px;width:25%;vertical-align:middle">
+            <img src="images/MASc_Thesis_Matthew_Lisondra_Final.png" alt="secure" width="200" height="202">
+          </td>
+          <td width="75%" valign="middle">
+            <a href="data/MASc_Thesis_Matthew_Lisondra_Final.pdf">
+              <papertitle>[10] Focal-Plane Sensor-Processor-Based Visual Inertial Odometry</papertitle>
+            </a>
+            <br>
+            <strong>Matthew Lisondra*1</strong>,
+            (Select Committee: <a href="https://www.torontomu.ca/cs/our-people/Guanghui-Richard-Wang/">Dr. Guanghui (Richard) Wang</a>,
+            <a href="https://www.torontomu.ca/mechanical-industrial-mechatronics/people/faculty/aliaa-alnaggar/">Dr. Aliaa Alnaggar</a>)
+            <br>
+            (1University of Toronto)
+            <br>
+            <em>Thesis</em>, 2024
+            <br>
+            <span style="color:green; font-weight:bold;"><em>2024 Canadian Society for Mechanical Engineering (CSME) Thesis Award</em></span>
+            <br>
+            <a href="data/MASc_Thesis_Matthew_Lisondra_Final.bib">bibtex</a>
+            /
+            <a href="data/MASc_Thesis_Matthew_Lisondra_Final.pdf">PDF</a>
+            <br>
+            <p></p>
+            <p>
+              Studied the usability and advantages of FPSPs to leverage a more accurate state estimation framework
+              <br>
+              Designed an algorithm for VIO using Focal-Plane Binary Features 
+              <br>
+              Implemented the FPSP vision- IMU-fused estimation algorithm on a mobile device for offline and online real-world testing
+              <br>
+              Evaluate the performance, benchmarking against FPSP vision-alone and ground-truth data
+              <br>
+              Extensive study on the algorithmic execution timing/frame, accuracy, memory usage
+              <br>
+              and power consumption of the visual front-end processing performance on the FPSP
+            </p>
+          </td>
+        </tr>
+
+          
+              </p>
+            </td>
+          </tr>
+    
+        </tbody></table>
+
+        <br>
+
+        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <tr>
+            <td style="padding:20px;width:100%;vertical-align:middle">
+              <heading>Organizations</heading>
+              <ul>
+                  <li>Reviewer (Journal) for Frontiers in AI 2027, Frontiers in Artificial Intelligence</li>
+                  <li>Reviewer (Conference) for ICRA 2027, IEEE International Conference on Robotics and Automation (ICRA)</li>
+                  <li>Reviewer (Journal) for Springer Nature 2027</li>
+                  <li>Reviewer (Conference) for ICRA 2026, IEEE International Conference on Robotics and Automation (ICRA)</li>
+                  <li>Reviewer (Journal) for ISJ 2025, IEEE Sensors Journal (ISJ)</li>
+                  <li>Reviewer (Journal) for RA-L 2024, IEEE Robotics and Automation Letters (RA-L)</li>
+                  <li>Reviewer (Journal) for EAAI 2026, Engineering Applications of Artificial Intelligence</li>
+                  <li>Reviewer (Conference) for RO-MAN 2025, IEEE International Conference on Robot and Human Interactive Communication (RO-MAN)</li>
+                  <li>Reviewer (Conference) for IROS 2025, IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</li>
+                  <li>Reviewer (Conference) for ICRA 2024, IEEE International Conference on Robotics and Automation (ICRA)</li>
+                  <li>Reviewer (Conference) for IROS 2024, IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</li>
+                  <li>Reviewer (Conference) for IEEE CCECE 2023, IEEE Canadian Conference on Electrical and Computer Engineering</li>
+                  <li>Reviewer (Conference) for IROS 2023, IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody></table>
+
+          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <tr>
+            <td style="padding:20px;width:100%;vertical-align:middle">
+              <heading>Research/Thesis Mentoring</heading>
+              <ul>
+                  <li><a href="https://www.linkedin.com/in/despina-tzanetakis/">Despina Tzanetakis</a>, University of Toronto, Engineering Science 4th Year Thesis</li>
+                  <li><a href="https://www.linkedin.com/in/raiyannjacob/">Raiyann Jacob</a>, University of Toronto, Engineering Science 4th Year Thesis</li>
+                  <li><a href="https://www.erictaoxie.com/">Eric Tao Xie</a>, University of Toronto/Syncere AI <b>(Now at NVIDIA)</b></li>
+                  <li><a href="https://www.linkedin.com/in/zidong-han-252889229/">Zidong Han</a>, University of Toronto, Master of Engineering (MEng) Thesis</li>
+                  <li><a href="https://www.linkedin.com/in/kevin-hsu-38665826b/">Kevin Hsu</a>, University of Toronto, MASc</li>
+                  <li><a href="https://www.linkedin.com/in/sourabh-satheesh-prasad/">Sourabh Prasad</a>, University of Toronto, Master of Engineering (MEng)</li>
+                  <li><a href="https://www.linkedin.com/in/archita7/">Archita Srivastava</a>, Simon Fraser University, Computer Science</li>
+                  <li><a href="https://www.linkedin.com/in/mashrufa-orchi/">Mashrufa</a>, Toronto Metropolitan University, Computer Science</li>
+                  <li><a href="https://www.linkedin.com/in/jacknguyen-mec/">Jack Nguyen</a>, Toronto Metropolitan University, Mechanical Engineering</li>
+                  <li><a href="https://kimjunseo.com/">Junseo Kim</a> <b>(Now at KTH Royal Institute of Technology, Stockholm)</b>, Capstone: <a href="https://kimjunseo.com/publication/jason-capstone/Final_Report_Capstone.pdf">Autonomous Truck Navigation with Trailer Integration via Natural Language Processing (NLP)</a></li>
+              </ul>
+            </td>
+          </tr>
+        </tbody></table>
+
+          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <tr>
+            <td style="padding:20px;width:100%;vertical-align:middle">
+              <heading>Teaching</heading>
+              <p>
+                I am affiliated with several teaching institutions, teaching Physics (Advanced) and Computer Science. Select students I have taught:
+              </p>
+              <ul>
+                  <li>H. Li</li>
+                  <li>L. Liang</li>
+                  <li>N. Feng</li>
+                  <li><b>R. Sun*</b> <b>(Multiple Scholarship Offers in Australia, England)</b></li>
+                  <li>W. Zheng</li>
+                  <li>A. Zhang</li>
+                  <li><b>A Huang*</b> <b>(Now at Berkeley Music School)</b></li>
+                  <li>B. Zheng</li>
+                  <li><b>B. Luo*</b> <b>(Full Scholarship Physics, University College London)</b></li>
+                  <li><b>B. Yang*</b> <b>(Now at King's College London)</b></li>
+                  <li><b>C. Yang*</b> <b>(Now at Durham University)</b></li>
+                  <li>F. Chen</li>
+                  <li><b>G. Ye*</b> <b>(Now at University of Hong Kong)</b></li>
+                  <li>J. Wu</li>
+                  <li><b>K. Sheng, Chuwen</b> <b>(Multiple University Offers)</b></li>
+                  <li>L. Lin</li>
+                  <li><b>N. Zhao*</b> <b>(Multiple University Offers in Business)</b></li>
+                  <li>N. Tian</li>
+                  <li>A. Pu</li>
+                  <li>D. Qiu</li>
+                  <li>M. Wang</li>
+                  <li>R. Zhang</li>
+                  <li>C. Zou</li>
+                  <li>Y. Caelon</li>
+                  <li>S. Yumo</li>
+                  <li>A. Ma</li>
+                  <li>A. Xu</li>
+                  <li>K. Chen</li>
+                  <li>F. Xin</li>
+                  <li>A. Yi Lan</li>
+                  <li>C. Yi</li>
+                  <li>F. Chen</li>
+                  <li>L. Li</li>
+                  <li>M. Di</li>
+                  <li>R. Zhang</li>
+                  <li>S. Fan</li>
+              </ul>
+              <p>
+                More information as well as students taught can be found on my <a href="data/Matthew_Lisondra_CV.pdf"> Curriculum Vitae (CV)</a>.
+              </p>
+            </td>
+          </tr>
+        </tbody></table>
+
+          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <tr>
+            <td style="padding:20px;width:100%;vertical-align:middle">
+              <heading>Industry</heading>
+                <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-top:12px;"><tbody>
+                  <tr>
+                    <td class="logo-cell">
+                      <img class="logo-tile" src="images/logo_gausyn.jpg" alt="gausyn" title="gausyn">
+                    </td>
+                    <td class="logo-cell">
+                      <a href="https://www.doe.care/"><img class="logo-tile" src="images/logo_doe.jpg" alt="Doe" title="Doe"></a>
+                    </td>
+                    <td class="logo-cell">
+                      <a href="https://syncere.com/"><img class="logo-tile" src="images/logo_syncere.png" alt="Syncere" title="Syncere"></a>
+                    </td>
+                    <td class="logo-cell">
+                      <a href="https://rosor.ca/"><img class="logo-tile" src="images/logo_rosor.png" alt="Rosor Exploration" title="Rosor Exploration"></a>
+                    </td>
+                  </tr>
+                </tbody></table>
+                <p style="text-align:center;font-size:small;">
+                  <!-- TODO: replace "#" below with the hiring link -->
+                  gausyn and Doe are hiring. If interested, please click <a href="#">here</a>.
+                </p>
+                <br>
+                <p>
+                Outside of Research, I do Filmmaking with Film Director <a href="https://dinithavithanage.com/about/">Dinitha Vithanage</a> and Film Editor <a href="https://www.brandonworden.com/">Brandon Worden</a>. We just recently presented <a href="film.html">our Feature-Film</a>.
+                </p>
+                <br>
+                <p>
+                My work in Filmmaking can be found on my <a href="https://www.instagram.com/mattlisondra/">Instagram</a>.
+                </p>
+            </td>
+          </tr>
+        </tbody></table>
+  
+        <table style="width:25%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+        <tr>
+          <td style="padding:25px;width:25%;vertical-align:middle">
+            <p style="text-align:center;font-size:small;">
+              <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=a&t=tt&d=JtIJAyYcKr3dN0XGKJD8DsvksycEk6OrzU4afthpWrw&co=2d78ad&cmo=3acc3a&cmn=ff5353&ct=ffffff'></script>
+              <script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=JtIJAyYcKr3dN0XGKJD8DsvksycEk6OrzU4afthpWrw"></script>
+            </p>
+          </td>
+        </tr>
+        </tbody></table>
+
+      </td>
+    </tr>
+  </table>
+
+  <a href="#top" id="back-to-top" aria-label="Back to top">&#8593; Back to top</a>
+
+  <script>
+    (function () {
+      // Back to top: show the button once the page has been scrolled down a bit.
+      var topBtn = document.getElementById('back-to-top');
+      function toggleTopBtn() {
+        if (window.pageYOffset > 400) topBtn.classList.add('show');
+        else topBtn.classList.remove('show');
+      }
+      window.addEventListener('scroll', toggleTopBtn, { passive: true });
+      toggleTopBtn();
+
+      // Selected News: muted previews loop while on screen; clicking swaps in the full YouTube video.
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var boxes = document.querySelectorAll('.news-media');
+      var observer = null;
+
+      function tryPlay(video) {
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+
+      if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting && !reduceMotion) tryPlay(entry.target);
+            else entry.target.pause();
+          });
+        }, { threshold: 0.1 });
+      }
+
+      Array.prototype.forEach.call(boxes, function (box) {
+        var video = box.querySelector('video');
+        var button = box.querySelector('.news-play');
+        if (video) {
+          if (reduceMotion) { video.removeAttribute('autoplay'); video.pause(); }
+          if (observer) observer.observe(video);
+        }
+        button.addEventListener('click', function () {
+          if (video) {
+            video.pause();
+            if (observer) observer.unobserve(video);
+          }
+          var iframe = document.createElement('iframe');
+          iframe.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1';
+          iframe.title = box.getAttribute('data-title') || 'YouTube video';
+          iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+          iframe.setAttribute('allowfullscreen', '');
+          iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+          box.innerHTML = '';
+          box.appendChild(iframe);
+        });
+      });
+    })();
+  </script>
+
+</body>
+
+</html>
